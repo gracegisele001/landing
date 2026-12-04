@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>브라운룸 온라인 쇼핑몰 | 단정한 기준의 데일리웨어</title>
+  <style>
+    :root {
+      --bg-base: #faf8f5;
+      --bg-tint: #f2ede6;
+      --bg-surface: #ffffff;
+      --ink-main: #231f1e;
+      --ink-sub: #5c5450;
+      --ink-muted: #8a817c;
+      --brand-accent: #5c4334;
+      --brand-accent-dark: #453125;
+      --kakao-bg: #fee500;
+      --kakao-ink: #191919;
+      --line-soft: #e5ded6;
+      --radius-card: 10px;
+      --radius-btn: 6px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 상단 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand-accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 26px;
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    .nav-list a:hover {
+      color: var(--brand-accent);
+      font-weight: 600;
+    }
+
+    .sound-btn,
+    .menu-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-btn);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:hover,
+    .menu-btn:hover {
+      background-color: var(--bg-tint);
+      border-color: #cbbba9;
+    }
+
+    .sound-btn.muted {
+      color: var(--ink-muted);
+      background-color: var(--bg-base);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* 공통 섹션 여백 및 컨테이너 */
+    section {
+      padding: 88px 24px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      color: var(--ink-sub);
+    }
+
+    .check-tag {
+      display: inline-block;
+      background-color: var(--bg-tint);
+      color: var(--brand-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-soft);
+    }
+
+    /* 버튼 및 짧은 CTA 강조 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: var(--radius-btn);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(92, 67, 52, 0.16);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-accent-dark);
+      box-shadow: 0 8px 20px rgba(92, 67, 52, 0.24);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-main);
+      border-color: var(--line-soft);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-tint);
+    }
+
+    .btn-kakao {
+      background-color: var(--kakao-bg);
+      color: var(--kakao-ink);
+      border-color: #ebd300;
+    }
+
+    .btn-kakao:hover {
+      background-color: #f5dc00;
+    }
+
+    .btn.is-demo-link {
+      opacity: 0.88;
+      border-style: dashed;
+    }
+
+    .cta-highlight::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: ctaShine 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ctaShine {
+      0%, 72% {
+        left: -120%;
+      }
+      100% {
+        left: 160%;
+      }
+    }
+
+    /* Fade In 애니메이션 */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fade-delay-1 {
+      animation-delay: 0.12s;
+    }
+
+    .fade-delay-2 {
+      animation-delay: 0.24s;
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* IntersectionObserver 기반 Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1. 메인 영역 (Hero) */
+    .hero {
+      padding: 64px 24px 88px;
+      background-color: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--ink-main);
+      margin-bottom: 18px;
+    }
+
+    .hero-copy p {
+      font-size: 1.02rem;
+      color: var(--ink-sub);
+      max-width: 500px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-tint);
+      border: 1px solid var(--line-soft);
+    }
+
+    .hero-frame img {
+      transition: transform 0.15s linear;
+      will-change: transform;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* 2. 상품 영역 (Products) & 상품 Hover */
+    .products {
+      background-color: var(--bg-tint);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .product-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbbba9;
+      box-shadow: 0 14px 30px rgba(35, 31, 30, 0.08);
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-base);
+      border-bottom: 1px solid var(--line-soft);
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--ink-main);
+      transition: color 0.25s ease;
+    }
+
+    .product-card:hover .product-content h3 {
+      color: var(--brand-accent);
+    }
+
+    .product-content p {
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+      margin-bottom: 18px;
+    }
+
+    .product-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* 3. 차별점 영역 (Differentiators) */
+    .differentiators {
+      background-color: var(--bg-base);
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .diff-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      padding: 32px 26px;
+    }
+
+    .diff-index {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      margin-bottom: 12px;
+    }
+
+    .diff-card h3 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--ink-main);
+    }
+
+    .diff-card p {
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    /* 4. FAQ 영역 */
+    .faq {
+      background-color: var(--bg-tint);
+    }
+
+    .faq-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+
+    .faq-plus {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--brand-accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-card.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      padding: 0 24px;
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    .faq-card.open .faq-panel {
+      max-height: 220px;
+      padding-bottom: 20px;
+    }
+
+    /* 5. 문의 및 CTA 영역 */
+    .contact {
+      background-color: var(--bg-base);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-box {
+      background-color: var(--bg-tint);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      padding: 34px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      font-size: 0.95rem;
+      color: var(--ink-sub);
+      margin-bottom: 22px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-alert-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      background-color: var(--bg-surface);
+      border: 1px dashed #cbbba9;
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+      line-height: 1.55;
+    }
+
+    .demo-feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-btn);
+      background-color: #fff8e7;
+      border: 1px solid #e6cfa3;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+    }
+
+    .meta-list {
+      list-style: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--ink-sub);
+    }
+
+    .meta-list strong {
+      display: inline-block;
+      width: 86px;
+      color: var(--ink-main);
+    }
+
+    .inquiry-form {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      padding: 34px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-btn);
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .demo-caption {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .submit-msg {
+      display: none;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+    }
+
+    /* 푸터 */
+    footer {
+      background-color: var(--ink-main);
+      color: #d6cfc9;
+      padding: 44px 24px;
+      font-size: 0.86rem;
+    }
+
+    .footer-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    /* 이미지 파일 미존재 시 대체 표시 */
+    .img-placeholder {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background-color: var(--bg-tint);
+    }
+
+    /* 클릭 시 잠깐 떠오르는 뿅! 링 효과 */
+    .pop-ring {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--brand-accent);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0.7;
+      z-index: 9999;
+      animation: popRipple 0.42s ease-out forwards;
+    }
+
+    @keyframes popRipple {
+      to {
+        transform: translate(-50%, -50%) scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    /* 반응형 레이아웃 */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .product-grid,
+      .diff-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 64px 20px;
+      }
+
+      .hero {
+        padding: 44px 20px 64px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 24px;
+        background-color: var(--bg-base);
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .nav-list.open {
+        display: flex;
+      }
+    }
+
+    /* 모션 최소화 설정(prefers-reduced-motion) 지원 */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .fade-in-up,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .cta-highlight::after,
+      .pop-ring {
+        animation: none !important;
+        display: none;
+      }
+
+      .btn,
+      .product-card,
+      .product-img-wrap img,
+      .hero-frame img,
+      .faq-plus,
+      .faq-panel {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 내비게이션 -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#hero" class="brand-name">브라운룸 온라인 쇼핑몰</a>
+      <div class="nav-right">
+        <ul class="nav-list" id="navList">
+          <li><a href="#hero">메인</a></li>
+          <li><a href="#products">상품</a></li>
+          <li><a href="#differentiators">차별점</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">문의</a></li>
+        </ul>
+        <button class="sound-btn" id="soundToggleBtn" type="button" aria-pressed="true">효과음 ON</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기">메뉴</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. 메인 영역 (Fade In 적용) -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy fade-in-up">
+        <span class="eyebrow">BROWNROOM ONLINE STORE</span>
+        <h1>매일 아침 옷장 앞 고민을 줄여주는 단정한 기준, 브라운룸 온라인 쇼핑몰</h1>
+        <p>출근길부터 일상까지 자연스럽게 이어지는 데일리웨어를 제안합니다. 유행보다 오래 남는 실루엣과 기본기에 집중한 옷장을 만나보세요.</p>
+        <div class="hero-cta fade-in-up fade-delay-1">
+          <a href="#products" class="btn btn-primary cta-highlight">브라운룸 시그니처 아이템 상세 보기</a>
+          <a href="#contact" class="btn btn-secondary">브라운룸 문의 및 예약 안내 보기</a>
+        </div>
+      </div>
+      <div class="fade-in-up fade-delay-2">
+        <div class="hero-frame" id="heroParallaxFrame">
+          <img id="heroParallaxImg" src="hero.jpg" alt="브라운룸 온라인 쇼핑몰 브랜드 분위기 콘셉트 이미지"
+               onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>hero.jpg<br>브랜드 분위기 연출용 콘셉트 이미지</div>'">
+        </div>
+        <p class="hero-note">* 본 이미지는 브랜드 분위기 연출을 위한 콘셉트 이미지입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 상품 영역 (Scroll Reveal + Hover 적용) -->
+  <section id="products" class="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">SIGNATURE ITEMS</span>
+        <h2 class="section-title">계절을 잇는 대표 상품 3종</h2>
+        <p class="section-sub">한 번 입고 끝나는 옷이 아니라 다양한 이너·아우터와 반복해 조합하기 좋은 컬렉션을 선보입니다.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card reveal" style="transition-delay: 0.05s;">
+          <div class="product-img-wrap">
+            <img src="item1.jpg" alt="모던 테일러드 블레이저"
+                 onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>item1.jpg<br>모던 테일러드 블레이저</div>'">
+          </div>
+          <div class="product-content">
+            <div>
+              <h3>모던 테일러드 블레이저</h3>
+              <p>어깨 라인과 실루엣을 단정하게 잡아 간절기부터 이너를 겹쳐 입는 시기까지 두루 입기 좋은 재킷입니다.</p>
+            </div>
+            <div class="product-foot">
+              <span>상세 사양 및 가격</span>
+              <span class="check-tag">[확인 필요]</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" style="transition-delay: 0.15s;">
+          <div class="product-img-wrap">
+            <img src="item2.jpg" alt="에센셜 코튼 셔츠"
+                 onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>item2.jpg<br>에센셜 코튼 셔츠</div>'">
+          </div>
+          <div class="product-content">
+            <div>
+              <h3>에센셜 코튼 셔츠</h3>
+              <p>피부에 닿는 감촉이 부드럽고 단독 착용이나 레이어드 모두 깔끔하게 떨어지는 기본 셔츠입니다.</p>
+            </div>
+            <div class="product-foot">
+              <span>상세 사양 및 가격</span>
+              <span class="check-tag">[확인 필요]</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" style="transition-delay: 0.25s;">
+          <div class="product-img-wrap">
+            <img src="item3.jpg" alt="와이드 턱 슬랙스"
+                 onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>item3.jpg<br>와이드 턱 슬랙스</div>'">
+          </div>
+          <div class="product-content">
+            <div>
+              <h3>와이드 턱 슬랙스</h3>
+              <p>허리선부터 발등까지 여유 있게 떨어지는 턱 디테일로 편안함과 정돈된 핏을 함께 살린 팬츠입니다.</p>
+            </div>
+            <div class="product-foot">
+              <span>상세 사양 및 가격</span>
+              <span class="check-tag">[확인 필요]</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 차별점 영역 (Scroll Reveal 적용) -->
+  <section id="differentiators" class="differentiators">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">DIFFERENTIATORS</span>
+        <h2 class="section-title">브라운룸이 추구하는 세 가지 기준</h2>
+        <p class="section-sub">확인되지 않은 과장 표현 대신 실제 착용 목적과 기본 설계에 집중합니다.</p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card reveal" style="transition-delay: 0.05s;">
+          <span class="diff-index">01</span>
+          <h3>경계 없는 데일리 스타일</h3>
+          <p>직장 출근룩과 주말 일상복을 따로 구분하지 않아도 깔끔하게 어우러지는 아이템을 제안합니다.</p>
+        </div>
+        <div class="diff-card reveal" style="transition-delay: 0.15s;">
+          <span class="diff-index">02</span>
+          <h3>입체 패턴과 단정한 핏</h3>
+          <p>입었을 때 자연스럽게 떨어지는 실루엣을 중심으로 매일 손이 가는 옷을 구성했습니다.</p>
+        </div>
+        <div class="diff-card reveal" style="transition-delay: 0.25s;">
+          <span class="diff-index">03</span>
+          <h3>원단·제작 상세 사양 안내</h3>
+          <p>원단 혼용률, 제작 방식 및 세부 치수는 확정된 기준에 따라 각 상품 페이지에 안내합니다. <span class="check-tag">[확인 필요]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ 영역 (Scroll Reveal 적용) -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <p class="section-sub">운영 정책이 확정되기 전 항목은 확인 필요 상태로 안내해 드립니다.</p>
+      </div>
+
+      <div class="faq-wrap reveal">
+        <div class="faq-card">
+          <button class="faq-trigger" type="button">
+            <span>Q. 사이즈가 맞지 않으면 교환이나 반품이 가능한가요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>A. <span class="check-tag">[확인 필요]</span> 수령 후 교환·반품 신청 가능 기간, 왕복 배송비 부담 기준 및 반품 제한 조건은 쇼핑몰 운영 정책 확정 후 안내됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-trigger" type="button">
+            <span>Q. 세탁 및 의류 관리 방법은 어떻게 되나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>A. <span class="check-tag">[확인 필요]</span> 블레이저, 코튼 셔츠, 와이드 턱 슬랙스 각 제품의 실제 원단 사양 및 케어라벨 기준 세탁법이 상품별로 제공됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-trigger" type="button">
+            <span>Q. 주문 후 배송은 얼마나 걸리나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>A. <span class="check-tag">[확인 필요]</span> 당일 출고 기준 시간, 택배사, 평균 배송 소요일 및 배송비 안내는 운영 확정 후 안내됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 문의 및 CTA 영역 (실제 예약 URL / tel: / 조건부 카카오 채널 연결) -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">CONTACT &amp; RESERVATION</span>
+        <h2 class="section-title">브라운룸 온라인 쇼핑몰 문의 및 예약 연결</h2>
+        <p class="section-sub">실제 예약 URL, 전화 연결 또는 카카오 채널이 등록된 경우 바로 이동하며, 미입력 항목은 데모로 표시됩니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-box reveal">
+          <h3>브라운룸 바로 문의 및 예약 연결</h3>
+          <p>확인되지 않은 수치나 허위 안내 없이, 실제 연결된 채널을 통해 상품 및 방문·예약 문의를 안내해 드립니다.</p>
+
+          <div class="action-stack">
+            <!-- 실제 예약 URL [ ] 연결 버튼 -->
+            <a id="reservationLinkBtn" href="#" class="btn btn-primary cta-highlight" style="width: 100%;">
+              온라인 예약 페이지로 이동
+            </a>
+
+            <!-- 실제 전화 tel:[ ] 연결 버튼 -->
+            <a id="telLinkBtn" href="#" class="btn btn-secondary" style="width: 100%;">
+              전화 문의 연결
+            </a>
+
+            <!-- 카카오 채널 URL [ ]이 있는 경우에만 표시되는 버튼 -->
+            <a id="kakaoLinkBtn" href="#" class="btn btn-kakao" style="width: 100%; display: none;">
+              카카오톡 채널로 문의하기
+            </a>
+          </div>
+
+          <div class="demo-alert-box" id="demoNoticeBox">
+            <strong>[안내]</strong> 현재 예약 URL 및 전화번호가 빈칸(<code>[ ]</code>) 상태이므로 <strong>데모 버튼</strong>으로 동작하며 실제 예약·발신이 이루어지지 않습니다.
+          </div>
+          <div class="demo-feedback" id="demoLinkFeedback"></div>
+
+          <ul class="meta-list">
+            <li><strong>상호명</strong> 브라운룸 온라인 쇼핑몰</li>
+            <li><strong>주소</strong> <span class="check-tag">[확인 필요]</span> (데모: 세종특별자치시 ○○로 00)</li>
+            <li><strong>고객센터</strong> <span id="displayPhoneText"><span class="check-tag">[확인 필요]</span> (데모: 미등록)</span></li>
+            <li><strong>예약 링크</strong> <span id="displayReserveText"><span class="check-tag">[확인 필요]</span> (데모: 미등록)</span></li>
+            <li><strong>운영시간</strong> <span class="check-tag">[확인 필요]</span> (데모: 평일 10:00 - 17:00)</li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form reveal" id="inquiryForm">
+          <div class="field">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="성함을 입력해 주세요" required />
+          </div>
+          <div class="field">
+            <label for="contactInfo">연락처 또는 이메일</label>
+            <input type="text" id="contactInfo" name="contactInfo" placeholder="예: 010-0000-0000 (데모)" required />
+          </div>
+          <div class="field">
+            <label for="topic">문의 항목</label>
+            <select id="topic" name="topic">
+              <option value="회원 가입 및 신상 입고 소식">브라운룸 회원 가입하고 신상 입고 소식 받기</option>
+              <option value="상품 사양 및 사이즈 문의">상품 사양 및 사이즈 문의</option>
+              <option value="기타 운영 문의">기타 운영 문의</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" placeholder="문의하실 내용을 적어주세요" required></textarea>
+          </div>
+          <p class="demo-caption">* 본 입력 양식은 화면 미리보기용 <strong>데모 폼</strong>이며, 작성한 내용은 실제 접수되거나 외부로 전송되지 않습니다.</p>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">문의 내용 미리보기 (데모 · 실제 접수 아님)</button>
+          <p class="submit-msg" id="submitMsg">[데모 안내] 실제 접수가 아닌 화면 테스트용 응답입니다. 실제 문의를 원하시면 상단의 예약 URL 또는 전화 연결을 이용해 주세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-title">브라운룸 온라인 쇼핑몰</div>
+      <div>대표자: [확인 필요] | 사업자등록번호: [확인 필요] | 통신판매업신고: [확인 필요]</div>
+      <div>주소: [확인 필요] (데모: 세종특별자치시 ○○로 00) | 고객센터: [확인 필요] (데모: 미등록)</div>
+      <div>&copy; 브라운룸 온라인 쇼핑몰. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // [사업장 실제 연결 설정]
+    // 실제 값이 있을 때만 대괄호 안의 값을 교체하세요. 빈칸('[ ]' 또는 '')이면 데모로 동작합니다.
+    // =========================================================================
+    const CONTACT_CONFIG = {
+      RESERVATION_URL: '[ ]',   // 예: 'https://booking.naver.com/...'
+      PHONE_NUMBER: '[ ]',      // 예: '044-123-4567' (자동으로 tel:044-123-4567 연결)
+      KAKAO_CHANNEL_URL: '[ ]'  // 예: 'https://pf.kakao.com/_xxxxx' (값이 있을 때만 버튼 표시)
+    };
+
+    // 선택 기능 설정: Parallax 효과 사용 여부 (false로 변경 시 완전히 꺼짐)
+    const ENABLE_PARALLAX = true;
+
+    // 사용자 모션 최소화 설정 감지
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // 빈칸('[ ]', '[]', 공백) 여부 판별 함수
+    function isEmptyPlaceholder(value) {
+      if (!value) return true;
+      const trimmed = String(value).trim();
+      return trimmed === '' || /^\[\s*\]$/.test(trimmed);
+    }
+
+    // 문의/예약/전화/카카오 채널 버튼 초기화
+    function initContactLinks() {
+      const reserveBtn = document.getElementById('reservationLinkBtn');
+      const telBtn = document.getElementById('telLinkBtn');
+      const kakaoBtn = document.getElementById('kakaoLinkBtn');
+      const demoNoticeBox = document.getElementById('demoNoticeBox');
+      const demoFeedback = document.getElementById('demoLinkFeedback');
+      const displayPhoneText = document.getElementById('displayPhoneText');
+      const displayReserveText = document.getElementById('displayReserveText');
+
+      const hasReserveUrl = !isEmptyPlaceholder(CONTACT_CONFIG.RESERVATION_URL);
+      const hasPhone = !isEmptyPlaceholder(CONTACT_CONFIG.PHONE_NUMBER);
+      const hasKakao = !isEmptyPlaceholder(CONTACT_CONFIG.KAKAO_CHANNEL_URL);
+
+      // 1) 실제 예약 URL 연결 또는 데모 처리
+      if (hasReserveUrl) {
+        const cleanUrl = CONTACT_CONFIG.RESERVATION_URL.trim();
+        reserveBtn.href = cleanUrl;
+        reserveBtn.target = '_blank';
+        reserveBtn.rel = 'noopener noreferrer';
+        reserveBtn.textContent = '온라인 예약 페이지 바로가기';
+        displayReserveText.textContent = cleanUrl;
+      } else {
+        reserveBtn.href = '#contact';
+        reserveBtn.classList.add('is-demo-link');
+        reserveBtn.textContent = '온라인 예약 연결 [ ] (데모 · 실제 예약 아님)';
+        reserveBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          demoFeedback.style.display = 'block';
+          demoFeedback.textContent = '[데모 표시] 예약 URL([ ])이 아직 입력되지 않아 실제 예약 페이지로 이동하지 않습니다.';
+        });
+      }
+
+      // 2) 실제 전화 tel:[ ] 연결 또는 데모 처리
+      if (hasPhone) {
+        const rawPhone = CONTACT_CONFIG.PHONE_NUMBER.trim();
+        const telDigits = rawPhone.replace(/[^0-9+]/g, '');
+        telBtn.href = `tel:${telDigits}`;
+        telBtn.textContent = `전화 문의 연결 (${rawPhone})`;
+        displayPhoneText.textContent = rawPhone;
+      } else {
+        telBtn.href = '#contact';
+        telBtn.classList.add('is-demo-link');
+        telBtn.textContent = '전화 연결 tel:[ ] (데모 · 실제 발신 아님)';
+        telBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          demoFeedback.style.display = 'block';
+          demoFeedback.textContent = '[데모 표시] 전화번호(tel:[ ])가 아직 입력되지 않아 실제 전화 발신이 실행되지 않습니다.';
+        });
+      }
+
+      // 3) 카카오 채널 URL [ ]이 있는 경우에만 버튼 추가 표시
+      if (hasKakao) {
+        kakaoBtn.href = CONTACT_CONFIG.KAKAO_CHANNEL_URL.trim();
+        kakaoBtn.target = '_blank';
+        kakaoBtn.rel = 'noopener noreferrer';
+        kakaoBtn.style.display = 'inline-flex';
+      } else {
+        kakaoBtn.style.display = 'none';
+      }
+
+      // 모든 실제 링크가 등록된 경우 데모 경고 박스 숨김
+      if (hasReserveUrl && hasPhone) {
+        demoNoticeBox.style.display = 'none';
+      }
+    }
+
+    initContactLinks();
+
+    // 0. Web Audio API 기반 마우스 클릭 "뿅!" 효과음
+    let audioCtx = null;
+    let isSoundEnabled = true;
+
+    function playPopSound() {
+      if (!isSoundEnabled) return;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.065);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.13);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.145);
+    }
+
+    function spawnPopRing(x, y) {
+      if (prefersReducedMotion.matches || !x || !y) return;
+      const ring = document.createElement('span');
+      ring.className = 'pop-ring';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove());
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      playPopSound();
+      spawnPopRing(e.clientX, e.clientY);
+    });
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    soundToggleBtn.addEventListener('click', () => {
+      isSoundEnabled = !isSoundEnabled;
+      soundToggleBtn.textContent = isSoundEnabled ? '효과음 ON' : '효과음 OFF';
+      soundToggleBtn.classList.toggle('muted', !isSoundEnabled);
+      soundToggleBtn.setAttribute('aria-pressed', String(isSoundEnabled));
+      if (isSoundEnabled) {
+        playPopSound();
+      }
+    });
+
+    // 1. 모바일 메뉴 열기/닫기
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+
+    menuBtn.addEventListener('click', () => {
+      navList.classList.toggle('open');
+    });
+
+    navList.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navList.classList.remove('open');
+      });
+    });
+
+    // 2. FAQ 아코디언 토글
+    const faqCards = document.querySelectorAll('.faq-card');
+
+    faqCards.forEach((card) => {
+      const trigger = card.querySelector('.faq-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = card.classList.contains('open');
+        faqCards.forEach((item) => item.classList.remove('open'));
+        if (!isOpen) {
+          card.classList.add('open');
+        }
+      });
+    });
+
+    // 3. 데모 문의 폼 제출 (실제 접수 오인 방지 문구 표시)
+    const inquiryForm = document.getElementById('inquiryForm');
+    const submitMsg = document.getElementById('submitMsg');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitMsg.style.display = 'block';
+      inquiryForm.reset();
+    });
+
+    // 4. IntersectionObserver 기반 Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    }
+
+    // 5. 선택형 Parallax (데스크톱 전용, 모바일 및 prefers-reduced-motion 비활성화)
+    const heroFrame = document.getElementById('heroParallaxFrame');
+    let parallaxTicking = false;
+
+    function updateParallax() {
+      const heroImg = document.getElementById('heroParallaxImg');
+      if (!heroFrame || !heroImg) return;
+
+      const isMobile = window.innerWidth <= 768;
+      if (!ENABLE_PARALLAX || isMobile || prefersReducedMotion.matches) {
+        heroImg.style.transform = 'none';
+        return;
+      }
+
+      const rect = heroFrame.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+
+      if (rect.bottom > 0 && rect.top < viewportHeight) {
+        const offset = Math.max(-24, Math.min(24, rect.top * -0.06));
+        heroImg.style.transform = `scale(1.06) translateY(${offset}px)`;
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!parallaxTicking) {
+          window.requestAnimationFrame(() => {
+            updateParallax();
+            parallaxTicking = false;
+          });
+          parallaxTicking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('resize', updateParallax);
+    prefersReducedMotion.addEventListener('change', updateParallax);
+    updateParallax();
+  </script>
+</body>
+</html>
